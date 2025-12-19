@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:background="@color/color_background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    tools:context=".MainActivity">
+    <FrameLayout
+        android:id="@+id/fragment_container"
+
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/bottomNav"/>
+
+
+    <LinearLayout
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="75dp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="20dp"
+        android:layout_marginHorizontal="20dp"
+        android:paddingHorizontal="14dp"
+        android:orientation="horizontal"
+        android:background="@drawable/bottom_nav">
+
+
+
+        <ImageView
+            android:id="@+id/list_client_menu_btn"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            android:layout_gravity="center"
+            android:background="@drawable/btn_on_click"
+            android:src="@drawable/patient_list_24dp_f9db78_fill1_wght200_grad0_opsz24"/>
+
+        <ImageView
+            android:id="@+id/home_menu_btn"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            android:layout_gravity="center"
+            android:background="@drawable/btn_on_click"
+            android:src="@drawable/home_24dp_f9db78_fill1_wght200_grad0_opsz24"/>
+
+        <ImageView
+            android:id="@+id/register_client_menu_client"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            android:layout_gravity="center"
+            android:background="@drawable/btn_on_click"
+            android:src="@drawable/person_add_24dp_f9db78_fill1_wght200_grad0_opsz24"/>
+
+      <!--  <ImageView
+            android:id="@+id/payment_menu_btn"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            android:layout_gravity="center"
+            android:background="@drawable/btn_on_click"
+            android:src="@drawable/receipt_24dp_f9db78_fill1_wght200_grad0_opsz24_1_"/>-->
+    </LinearLayout>
+
+
+
+</RelativeLayout>

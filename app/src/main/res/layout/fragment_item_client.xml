@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+
+
+    android:layout_height="match_parent"
+    android:background="@color/color_background"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".ItemClientFragment">
+
+
+    <RelativeLayout
+
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp">
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="10dp"
+            android:backgroundTint="@color/color_item_card"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="15dp">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="12dp">
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/icon_card_item"
+                    android:layout_width="70dp"
+                    android:layout_height="70dp"
+                    android:layout_alignParentStart="true"
+                    android:src="@drawable/account_circle_24dp_f9db78_fill1_wght200_grad0_opsz24" />
+
+                <LinearLayout
+                    android:id="@+id/site_names"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_toEndOf="@id/icon_card_item"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp">
+                        <TextView
+
+                            android:id="@+id/nom"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Nom Prénom"
+                            android:textSize="18sp"
+                            android:layout_weight="1"
+                            android:elevation="15dp"
+                            android:textStyle="bold"
+                            android:textColor="@color/white" />
+
+
+                        <ImageButton
+                            android:id="@+id/delete_btn"
+                            android:src="@drawable/person_edit_24dp_f9db78_fill0_wght400_grad0_opsz24_1_"
+                            android:background="@color/color_item_card"
+                            android:layout_width="20dp"
+                            android:layout_marginRight="7dp"
+                            android:layout_height="20dp"/>
+                        <ImageButton
+                            android:id="@+id/edit_btn"
+                            android:src="@drawable/delete_24dp_992b15_fill1_wght200_grad0_opsz24"
+                            android:background="@color/color_item_card"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"/>
+
+
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:orientation="vertical"
+                        android:layout_height="match_parent">
+
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+
+                                android:text="Vetement :  "
+                                android:textColor="@color/color_button"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"/>
+
+                            <TextView
+                                android:id="@+id/vetement"
+                                android:layout_width="wrap_content"
+                                android:textColor="@color/white"
+                                android:text="....................................."
+                                android:layout_height="wrap_content"/>
+
+
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+
+                                android:text="Mesure :  "
+                                android:textColor="@color/color_button"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"/>
+
+                            <TextView
+                                android:id="@+id/mesure"
+                                android:layout_width="wrap_content"
+                                android:textColor="@color/white"
+                                android:text="....................................."
+                                android:layout_height="wrap_content"/>
+
+
+                        </LinearLayout>
+
+
+
+
+
+
+
+                    </LinearLayout>
+                    <View
+                        android:id="@+id/divider1_item_client"
+                        android:layout_width="match_parent"
+                        android:background="@color/white"
+
+                        android:layout_height="1dp"/>
+
+
+
+
+
+
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_height="wrap_content">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:text="Date livraison : "
+                                android:textColor="@color/color_button"
+                                android:layout_weight="1"
+                                android:layout_height="wrap_content"/>
+
+                            <TextView
+                                android:id="@+id/date_livraison"
+                                android:textColor="@color/white"
+                                android:text="...................."
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"/>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:text="Date commande : "
+                                android:textColor="@color/color_button"
+                                android:layout_height="wrap_content"/>
+
+
+                            <TextView
+
+                                android:id="@+id/date_commande"
+                                android:layout_width="wrap_content"
+                                android:text="............... "
+                                android:textColor="@color/white"
+                                android:layout_height="wrap_content"/>
+
+
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
+
+
+                            <TextView
+
+                                android:layout_width="wrap_content"
+                                android:text="Montant payé : "
+                                android:textColor="@color/color_button"
+                                android:layout_height="wrap_content"/>
+
+
+                            <TextView
+                                android:id="@+id/montant_paye"
+                                android:layout_width="wrap_content"
+                                android:text=".................... "
+                                android:textColor="@color/green"
+                                android:layout_height="wrap_content"/>
+
+
+
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:text="Montant restant : "
+                                android:textColor="@color/color_button"
+                                android:layout_height="wrap_content"/>
+
+
+                            <TextView
+                                android:id="@+id/montant_restant"
+                                android:layout_width="wrap_content"
+                                android:text="........................... "
+                                android:textColor="@color/red"
+                                android:layout_height="wrap_content"/>
+
+                        </LinearLayout>
+
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:text="Montant Total : "
+                                android:textSize="20dp"
+                                android:textColor="@color/color_button"
+                                android:layout_height="wrap_content"/>
+
+
+                            <TextView
+                                android:id="@+id/montant_total"
+                                android:textSize="20dp"
+                                android:layout_width="wrap_content"
+                                android:text="........................... "
+                                android:textColor="@color/white"
+                                android:layout_height="wrap_content"/>
+
+                        </LinearLayout>
+
+
+
+
+
+
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </RelativeLayout>
+
+        </androidx.cardview.widget.CardView>
+
+    </RelativeLayout>
+
+
+
+
+</FrameLayout>

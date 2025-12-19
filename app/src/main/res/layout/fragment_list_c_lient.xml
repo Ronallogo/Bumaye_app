@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/color_background"
+    tools:context=".MainActivity">
+
+    <!-- Header -->
+    <RelativeLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:layout_marginBottom="10dp"
+        android:background="@color/color_card"
+        android:gravity="center">
+            <TextView
+                android:layout_width="match_parent"
+                android:text="@string/liste_des_clients"
+                android:gravity="center"
+                android:textSize="30sp"
+                android:textColor="@color/color_button"
+                android:layout_height="match_parent"/>
+
+
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/toolbar_search"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:layout_marginBottom="20dp"
+        android:layout_below="@id/header"
+        android:background="@drawable/bottom_nav"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp">
+
+        <!-- Champ de recherche -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/layout_keyword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_toStartOf="@id/btn_search"
+            android:layout_centerVertical="true"
+
+            android:hint="@string/mot_clé"
+            app:boxBackgroundMode="outline"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:hintTextColor="@color/color_button"
+
+
+            app:boxStrokeColor="@color/color_button"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:boxStrokeWidth="2dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/input_keyword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/color_button"
+                android:textColorHint="@color/color_button"
+
+                android:inputType="text"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Bouton recherche -->
+        <ImageButton
+            android:id="@+id/btn_search"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:background="@drawable/bottom_nav"
+            android:src="@drawable/search_24dp_fbe6a3_fill1_wght200_grad0_opsz24"
+             />
+
+        <!-- Bouton refresh -->
+
+
+    </RelativeLayout>
+
+
+
+    <!-- La ListView SANS ScrollView autour -->
+    <ListView
+        android:id="@+id/list_client"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/toolbar_search" />
+
+</RelativeLayout>

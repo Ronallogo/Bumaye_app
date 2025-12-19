@@ -1,0 +1,519 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/color_background"
+    tools:context=".RegisterClientFragment">
+
+
+    <RelativeLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:background="@color/color_background"
+        android:layout_height="match_parent"
+        tools:context=".LoginActivity">
+
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_margin="16dp"
+            android:backgroundTint="@color/color_card"
+            android:elevation="30sp"
+            app:cardCornerRadius="30dp"
+            android:layout_centerInParent="true"
+            android:layout_height="wrap_content">
+
+            <RelativeLayout
+                android:paddingHorizontal="16dp"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+
+                <LinearLayout
+                    android:id="@+id/title_register_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="16dp"
+                    android:layout_marginTop="20dp"
+                    android:gravity="center_vertical">
+
+                    <ImageView
+                        android:id="@+id/icon_formular_register"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:src="@drawable/add_2_24dp_f9db78_fill1_wght200_grad0_opsz24"
+                        android:background="@drawable/back_btn"
+                        android:contentDescription="@string/register_formular"/>
+
+                    <TextView
+                        android:id="@+id/title_connexion"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="12dp"
+                        android:text="@string/register_formular"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/white"
+                        android:gravity="start|center_vertical"/>
+                </LinearLayout>
+
+
+                <View
+                    android:id="@+id/divider1"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_below="@id/title_register_layout"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginBottom="16dp"
+                    android:background="@color/white"
+                    android:alpha="0.3"/>
+
+
+                <ScrollView
+                    android:id="@+id/scroll_container_formular"
+                    android:layout_width="match_parent"
+                    android:layout_below="@+id/divider1"
+                    android:layout_height="match_parent"
+                    android:scrollbars="none"
+                    android:overScrollMode="never"
+                    android:paddingBottom="20dp">
+
+                    <RelativeLayout
+                        android:id="@+id/scroll_container_formular_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingBottom="30dp">
+
+
+                        <TextView
+                            android:id="@+id/label_identite"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Informations personnelles"
+                            android:textSize="14sp"
+                            android:textColor="@color/color_button"
+                            android:textStyle="bold"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginBottom="12dp"/>
+
+                        <RelativeLayout
+                            android:id="@+id/axe_names"
+                            android:layout_below="@id/label_identite"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="16dp">
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:id="@+id/register_input_name_layout"
+                                android:hint="@string/place_holder_name"
+                                app:hintTextColor="@color/color_button"
+                                app:boxBackgroundMode="outline"
+                                app:boxStrokeWidth="2dp"
+                                app:boxStrokeColor="@color/color_button"
+                                app:boxCornerRadiusTopStart="12dp"
+                                app:boxCornerRadiusTopEnd="12dp"
+                                app:boxCornerRadiusBottomStart="12dp"
+                                app:boxCornerRadiusBottomEnd="12dp"
+                                android:layout_alignParentStart="true"
+                                android:layout_width="160dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="16dp"
+                                android:layout_marginEnd="4dp">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/register_input_name"
+                                    android:layout_width="130dp"
+                                    android:layout_height="wrap_content"
+                                    android:inputType="textPersonName"
+                                    android:maxLines="1"
+                                    android:textColor="@color/white" />
+                            </com.google.android.material.textfield.TextInputLayout>
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:id="@+id/register_layout_surname"
+                                android:layout_width="130dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="4dp"
+                                android:layout_marginEnd="16dp"
+                                android:layout_alignParentEnd="true"
+                                android:hint="@string/place_holder_surname"
+                                app:boxBackgroundMode="outline"
+                                app:boxCornerRadiusTopEnd="12dp"
+                                app:boxCornerRadiusBottomEnd="12dp"
+                                app:boxCornerRadiusBottomStart="12dp"
+                                app:boxCornerRadiusTopStart="12dp"
+                                app:hintTextColor="@color/color_button"
+                                app:boxStrokeColor="@color/color_button"
+                                app:boxStrokeWidth="2dp">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/login_input_username"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:inputType="textPersonName"
+                                    android:textColor="@color/white"
+                                    android:maxLines="1" />
+                            </com.google.android.material.textfield.TextInputLayout>
+                        </RelativeLayout>
+
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/register_input_phone_layout"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="@string/place_holder_phone"
+                            app:boxBackgroundMode="outline"
+                            app:boxCornerRadiusTopStart="12dp"
+                            app:boxCornerRadiusTopEnd="12dp"
+                            app:boxCornerRadiusBottomStart="12dp"
+                            app:boxCornerRadiusBottomEnd="12dp"
+                            app:hintTextColor="@color/color_button"
+                            android:layout_below="@id/axe_names"
+                            app:boxStrokeWidth="2dp"
+                            app:boxStrokeColor="@color/color_button"
+                            app:startIconDrawable="@android:drawable/ic_menu_call"
+                            app:startIconTint="@color/color_button"
+                            android:layout_marginHorizontal="16dp"
+                            android:layout_marginBottom="16dp">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/register_input_phone"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="phone"
+                                android:textColor="@color/white"
+                                android:maxLines="1" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+
+                        <TextView
+                            android:id="@+id/label_dates"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@id/register_input_phone_layout"
+                            android:text="Dates de commande"
+                            android:textSize="14sp"
+                            android:textColor="@color/color_button"
+                            android:textStyle="bold"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginBottom="12dp"/>
+
+                        <RelativeLayout
+                            android:id="@+id/axe_dates"
+                            android:layout_width="match_parent"
+                            android:layout_below="@+id/label_dates"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="16dp">
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:id="@+id/register_input_date_commande_layout"
+                                android:layout_width="130dp"
+                                android:layout_height="wrap_content"
+                                android:hint="Date de commande"
+                                android:layout_alignParentStart="true"
+                                app:boxBackgroundMode="outline"
+                                app:boxCornerRadiusTopEnd="12dp"
+                                app:boxCornerRadiusBottomEnd="12dp"
+                                app:boxCornerRadiusBottomStart="12dp"
+                                app:boxCornerRadiusTopStart="12dp"
+                                app:hintTextColor="@color/color_button"
+                                app:boxStrokeColor="@color/color_button"
+                                app:boxStrokeWidth="2dp"
+                                app:endIconMode="custom"
+                                app:endIconDrawable="@drawable/calendar_month_24dp_f9db78_fill1_wght200_grad0_opsz24"
+                                app:endIconContentDescription="Open Date Picker"
+                                app:endIconTint="@color/color_button"
+                                android:layout_marginStart="16dp"
+                                android:layout_marginEnd="4dp">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/register_input_date_commande"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:focusable="false"
+                                    android:textColor="@color/white"
+                                    android:inputType="none"/>
+                            </com.google.android.material.textfield.TextInputLayout>
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:id="@+id/register_input_date_livraison_layout"
+                                android:layout_width="130dp"
+                                android:layout_height="wrap_content"
+                                android:hint="Date de livraison"
+                                app:endIconContentDescription="Open Date Picker"
+                                app:endIconDrawable="@drawable/calendar_month_24dp_f9db78_fill1_wght200_grad0_opsz24"
+                                app:endIconMode="custom"
+                                app:boxCornerRadiusTopEnd="12dp"
+                                app:boxCornerRadiusBottomEnd="12dp"
+                                app:boxCornerRadiusBottomStart="12dp"
+                                app:boxCornerRadiusTopStart="12dp"
+                                app:hintTextColor="@color/color_button"
+                                app:endIconTint="@color/color_button"
+                                app:boxStrokeWidth="2dp"
+                                app:boxBackgroundMode="outline"
+                                app:boxStrokeColor="@color/color_button"
+                                android:layout_alignParentEnd="true"
+                                android:layout_marginStart="4dp"
+                                android:layout_marginEnd="16dp">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/register_input_date_livraison"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:focusable="false"
+                                    android:textColor="@color/white"
+                                    android:inputType="none"/>
+                            </com.google.android.material.textfield.TextInputLayout>
+                        </RelativeLayout>
+
+
+                        <TextView
+                            android:id="@+id/label_cloth_type"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@id/axe_dates"
+                            android:text="Sélectionner le type de vêtement"
+                            android:textSize="14sp"
+                            android:textColor="@color/color_button"
+                            android:textStyle="bold"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginBottom="12dp"/>
+
+                        <RelativeLayout
+                            android:id="@+id/icon_dress"
+                            android:layout_below="@+id/label_cloth_type"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingHorizontal="24dp"
+                            android:paddingVertical="16dp"
+                            android:layout_marginBottom="16dp">
+
+                            <LinearLayout
+                                android:id="@+id/pant_container"
+                                android:layout_width="80dp"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:gravity="center"
+                                android:layout_alignParentStart="true"
+                                android:background="@drawable/cloth_icon_background"
+                                android:padding="12dp"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <ImageView
+                                    android:id="@+id/pant_icon"
+                                    android:layout_width="50dp"
+                                    android:layout_height="50dp"
+                                    android:src="@drawable/pants_2_svgrepo_com"
+                                    android:contentDescription="Pantalon"/>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Pantalon"
+                                    android:textSize="11sp"
+                                    android:textColor="@color/white"
+                                    android:layout_marginTop="4dp"/>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/shirt_container"
+                                android:layout_width="80dp"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:gravity="center"
+                                android:layout_centerInParent="true"
+                                android:background="@drawable/cloth_icon_background"
+                                android:padding="12dp"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <ImageView
+                                    android:id="@+id/shirt_icon"
+                                    android:layout_width="50dp"
+                                    android:layout_height="50dp"
+                                    android:src="@drawable/shirt_svgrepo_com"
+                                    android:contentDescription="Chemise"/>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Chemise"
+                                    android:textSize="11sp"
+                                    android:textColor="@color/white"
+                                    android:layout_marginTop="4dp"/>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/skirt_container"
+                                android:layout_width="80dp"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:gravity="center"
+                                android:layout_alignParentEnd="true"
+                                android:background="@drawable/cloth_icon_background"
+                                android:padding="12dp"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <ImageView
+                                    android:id="@+id/skirt_icon"
+                                    android:layout_width="50dp"
+                                    android:layout_height="50dp"
+                                    android:src="@drawable/skirt_1_svgrepo_com"
+                                    android:contentDescription="Jupe"/>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Jupe"
+                                    android:textSize="11sp"
+                                    android:textColor="@color/white"
+                                    android:layout_marginTop="4dp"/>
+                            </LinearLayout>
+                        </RelativeLayout>
+
+
+
+
+
+                        <View
+                            android:id="@+id/divider2"
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_below="@id/icon_dress"
+                            android:layout_marginHorizontal="16dp"
+                            android:background="@color/white"
+                            android:alpha="0.3"
+                            android:layout_marginBottom="16dp"/>
+
+
+                        <FrameLayout
+                            android:id="@+id/mesure_container"
+                            android:layout_below="@+id/divider2"
+                            android:layout_width="match_parent"
+                            android:layout_marginBottom="30dp"
+                            android:layout_height="wrap_content">
+
+                        </FrameLayout>
+
+                        <TextView
+                            android:id="@+id/label_payment"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@id/mesure_container"
+                            android:text="Payments"
+                            android:textSize="14sp"
+                            android:textColor="@color/color_button"
+                            android:textStyle="bold"
+                            android:layout_marginStart="16dp"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginBottom="12dp"/>
+
+
+                        <RelativeLayout
+
+                            android:id="@+id/payment_layout"
+                            android:layout_width="match_parent"
+                            android:layout_below="@+id/label_payment"
+                            android:layout_height="wrap_content">
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:id="@+id/montant_total_layout"
+                                android:layout_width="140dp"
+                                android:layout_alignParentStart="true"
+                                android:layout_height="wrap_content"
+                                android:hint="Montant  Total (FCFA)"
+                                app:boxBackgroundMode="outline"
+                                app:boxCornerRadiusTopStart="12dp"
+                                app:boxCornerRadiusTopEnd="12dp"
+                                app:boxCornerRadiusBottomStart="12dp"
+                                app:boxCornerRadiusBottomEnd="12dp"
+                                app:boxStrokeWidth="2dp"
+                                app:boxStrokeColor="@color/color_button"
+                                app:hintTextColor="@color/color_button">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/montant_total"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:inputType="numberDecimal"
+                                    android:textColor="@color/white"
+                                    android:maxLines="1"/>
+                            </com.google.android.material.textfield.TextInputLayout>
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:id="@+id/montant_paye_layout"
+                                android:layout_width="140dp"
+                                android:layout_alignParentEnd="true"
+                                android:layout_height="wrap_content"
+
+                                android:hint=" Montant payé (FCFA)"
+                                app:boxBackgroundMode="outline"
+                                app:boxCornerRadiusTopStart="12dp"
+                                app:boxCornerRadiusTopEnd="12dp"
+                                app:boxCornerRadiusBottomStart="12dp"
+                                app:boxCornerRadiusBottomEnd="12dp"
+                                app:boxStrokeWidth="2dp"
+                                app:boxStrokeColor="@color/color_button"
+                                app:hintTextColor="@color/color_button">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/montant_paye"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:inputType="numberDecimal"
+                                    android:textColor="@color/white"
+                                    android:maxLines="1"/>
+                            </com.google.android.material.textfield.TextInputLayout>
+
+
+
+                        </RelativeLayout>
+
+
+
+                        <RelativeLayout
+                            android:id="@+id/button_layout"
+                            android:layout_width="match_parent"
+                            android:layout_below="@+id/payment_layout"
+                            android:paddingVertical="20dp"
+                            android:gravity="center"
+                            android:layout_height="wrap_content">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btn_choice"
+                                android:layout_width="match_parent"
+                                android:layout_height="56dp"
+                                android:layout_marginHorizontal="16dp"
+                                android:layout_marginTop="8dp"
+                                android:gravity="center"
+                                android:text="@string/enregistrer"
+                                android:textAllCaps="false"
+                                android:textColor="@color/white"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                app:icon="@android:drawable/ic_menu_save"
+                                app:iconGravity="textStart"
+                                app:iconTint="@color/white"
+                                app:backgroundTint="@color/color_button"
+                                app:cornerRadius="16dp"
+                                android:elevation="4dp"/>
+                        </RelativeLayout>
+
+                    </RelativeLayout>
+                </ScrollView>
+
+            </RelativeLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </RelativeLayout>
+
+</FrameLayout>

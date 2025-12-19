@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:background="@color/color_background"
+    android:layout_height="match_parent"
+    tools:context=".LoginActivity">
+
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="wrap_content"
+        android:layout_margin="18dp"
+        android:backgroundTint="@color/color_card"
+
+        android:elevation="30sp"
+        app:cardCornerRadius="30dp"
+        android:layout_centerInParent="true"
+
+        android:layout_height="wrap_content">
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/logo_connexion"
+                android:layout_marginTop="30sp"
+                android:layout_marginBottom="20sp"
+                android:layout_alignParentTop="true"
+                android:layout_centerInParent="true"
+                android:src="@drawable/account_circle_24dp_f9db78_fill1_wght200_grad0_opsz24"
+                android:layout_width="120sp"
+
+                android:layout_height="120sp"/>
+
+            <TextView
+                android:id="@+id/title_connexion"
+                android:textSize="30sp"
+                android:textColor="@color/white"
+                android:layout_below="@+id/logo_connexion"
+                android:layout_width="match_parent"
+                android:text="Connexion"
+                android:gravity="center"
+
+                android:layout_height="50sp"/>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/login_input_username_layout"
+                android:layout_below="@+id/title_connexion"
+
+                android:layout_width="match_parent"
+
+                android:layout_height="wrap_content">
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/login_layout_username"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/place_holder_username"
+
+                    app:boxBackgroundMode="outline"
+                    app:boxCornerRadiusTopStart="12dp"
+                    app:boxCornerRadiusTopEnd="12dp"
+                    app:boxCornerRadiusBottomStart="12dp"
+                    app:boxCornerRadiusBottomEnd="12dp"
+
+                    app:boxStrokeWidth="2dp"
+                    android:layout_margin="16dp">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/login_input_username"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPersonName"
+                        android:maxLines="1"/>
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/login_input_password_layout"
+
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/place_holder_password"
+
+                app:boxBackgroundMode="outline"
+                app:boxCornerRadiusTopStart="12dp"
+                app:boxCornerRadiusTopEnd="12dp"
+                app:boxCornerRadiusBottomStart="12dp"
+                app:boxCornerRadiusBottomEnd="12dp"
+                android:layout_below="@id/login_input_username_layout"
+
+                app:boxStrokeWidth="2dp"
+                android:layout_margin="16dp">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/login_input_password"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textPersonName"
+                    android:maxLines="1"/>
+
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <LinearLayout
+                android:id="@+id/forget_password_layout"
+                android:layout_width="match_parent"
+                android:paddingBottom="30sp"
+
+                android:gravity="center"
+
+                android:layout_below="@+id/login_input_password_layout"
+
+                android:layout_height="wrap_content">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_connexion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="65dp"
+                    android:layout_marginTop="24dp"
+
+                    android:height="40sp"
+                    android:gravity="center"
+                    android:paddingVertical="12dp"
+                    android:text="Connexion"
+
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    app:backgroundTint="@color/color_button"
+                    app:cornerRadius="16dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_inscription"
+                    android:layout_width="wrap_content"
+                    android:layout_height="65dp"
+                    android:layout_marginLeft="9sp"
+
+                    android:layout_marginTop="24dp"
+                    android:gravity="center"
+                    android:paddingVertical="12dp"
+
+                    android:text="Inscription ?"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    app:backgroundTint="@color/black"
+                    app:cornerRadius="16dp" />
+
+            </LinearLayout>
+
+        </RelativeLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+
+
+</RelativeLayout>
