@@ -8,6 +8,22 @@ package tg.ron.oneil.emmanuel.ondo.allogo.ondo.bumaye_app
 object ClientService {
 
     private val clients = mutableListOf<DataClient>()
+
+    private    var pc_chemise  : Int  =0
+    private  var pc_pant : Int = 0
+    private var pc_jupe : Int = 0
+
+    private var totalClient : Int  = 0
+
+    private  var clientEnRegle : Int = 0
+
+    private  var clientEnDette : Int =0
+
+    private var montantRecu : Int = 0
+    private var montantNonRecu :Int = 0
+    private var montantTotal : Int = 0
+
+
     private val clientsCopy = mutableListOf<DataClient>()
 
     fun addClient(client: DataClient) {
@@ -54,6 +70,61 @@ object ClientService {
             true
         } else {
             false
+        }
+    }
+
+    private fun resetCounters() {
+        pc_chemise = 0
+        pc_pant = 0
+        pc_jupe = 0
+        totalClient = 0
+        clientEnRegle = 0
+        clientEnDette = 0
+        montantRecu = 0
+        montantNonRecu = 0
+        montantTotal = 0
+    }
+
+    fun getPcChemise(): Int = pc_chemise
+    fun getPcPant(): Int = pc_pant
+    fun getPcJupe(): Int = pc_jupe
+    fun getTotalClient(): Int = totalClient
+    fun getClientEnRegle(): Int = clientEnRegle
+    fun getClientEnDette(): Int = clientEnDette
+    fun getMontantRecu(): Int = montantRecu
+    fun getMontantNonRecu(): Int = montantNonRecu
+    fun getMontantTotal(): Int = montantTotal
+
+
+
+
+
+    fun calculateAllStats() {
+
+        resetCounters()
+
+
+        for (client in clients) {
+            totalClient++
+
+
+            when (client.vetement.toLowerCase()) {
+                "chemise" -> pc_chemise++
+                "pantalon", "pant" -> pc_pant++
+                "jupe" -> pc_jupe++
+            }
+
+
+            if (client.montantPaye >= client.montantTotal) {
+                clientEnRegle++
+            } else {
+                clientEnDette++
+            }
+
+
+            montantTotal += client.montantTotal
+            montantRecu += client.montantPaye
+            montantNonRecu += client.montantReste
         }
     }
 

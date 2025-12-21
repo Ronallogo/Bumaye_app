@@ -72,14 +72,14 @@ class RegisterClientFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Vérifier si on est en mode édition
+
         checkEditMode()
 
         initializeViews(view)
         setupClicks()
         setupValidationListeners()
 
-        // Si mode édition, pré-remplir les champs
+
         if (isEditMode) {
             populateFormForEdit()
         }
@@ -112,7 +112,7 @@ class RegisterClientFragment : Fragment() {
             btnRegister = findViewById(R.id.btn_choice)
         }
 
-        // Changer le texte du bouton si mode édition
+
         if (isEditMode) {
             btnRegister.text = "Mettre à jour"
         }
@@ -122,7 +122,7 @@ class RegisterClientFragment : Fragment() {
 
     private fun populateFormForEdit() {
         arguments?.let { bundle ->
-            // Remplir les informations de base
+
             inputName.setText(bundle.getString("nom", ""))
             inputSurname.setText(bundle.getString("prenom", ""))
             inputPhone.setText(bundle.getString("phone", ""))
@@ -131,7 +131,7 @@ class RegisterClientFragment : Fragment() {
             inputMontantTotal.setText(bundle.getInt("montantTotal").toString())
             inputMontantPaye.setText(bundle.getInt("montantPaye").toString())
 
-            // Déterminer et sélectionner le type de vêtement
+
             val vetement = bundle.getString("vetement", "")
             val clothType = when (vetement.toLowerCase()) {
                 "pantalon" -> ClothType.PANT
@@ -143,7 +143,7 @@ class RegisterClientFragment : Fragment() {
             clothType?.let { type ->
                 selectClothType(type, getContainerForType(type))
 
-                // Attendre un peu pour que les vues des mesures soient créées
+
                 view?.postDelayed({
                     populateMeasuresForEdit(bundle, type)
                 }, 100)
@@ -197,18 +197,21 @@ class RegisterClientFragment : Fragment() {
         inputDateLivraison.setOnClickListener { showDatePicker(inputDateLivraison) }
 
         btnRegister.setOnClickListener {
-            lifecycleScope.launch {
-                if (isEditMode) {
-                    validateAndUpdate()
-                } else {
-                    validateAndSave()
+            try {
+                lifecycleScope.launch {
+                    if (isEditMode) {
+                        validateAndUpdate()
+                    } else {
+                        validateAndSave()
+                    }
                 }
+            }catch (e : Exception){
+                showToast("Erreur d 'neregistrement !!!!")
             }
         }
     }
 
-    // Le reste de votre code setupValidationListeners(), selectClothType(),
-    // showDatePicker(), showMeasuresForType() reste inchangé...
+
 
     private fun showDatePicker(targetInput: TextInputEditText) {
         val picker = MaterialDatePicker.Builder.datePicker()
@@ -234,16 +237,16 @@ class RegisterClientFragment : Fragment() {
     }
 
     private fun selectClothType(type: ClothType, selectedContainer: LinearLayout) {
-        // Réinitialiser la sélection visuelle
+
         listOf(pantContainer, shirtContainer, skirtContainer).forEach { container ->
             container.setBackgroundResource(R.drawable.cloth_icon_background)
         }
 
-        // Appliquer la nouvelle sélection
+
         selectedContainer.setBackgroundResource(R.drawable.cloth_icon_background)
         selectedClothType = type
 
-        // Afficher les mesures correspondantes
+
         showMeasuresForType(type)
     }
 
@@ -262,12 +265,13 @@ class RegisterClientFragment : Fragment() {
         measuresContainer.addView(measureView)
     }
 
-    private suspend fun validateAndSave() {
+    private  fun validateAndSave() {
         val validationResult = validateFormStepByStep()
 
         if (validationResult.isSuccess) {
             val formData = validationResult.getOrThrow()
             saveClientData(formData)
+            ClientService.calculateAllStats()
         } else {
             showToast(validationResult.exceptionOrNull()?.message ?: "Erreur de validation")
         }
@@ -279,44 +283,51 @@ class RegisterClientFragment : Fragment() {
         if (validationResult.isSuccess) {
             val formData = validationResult.getOrThrow()
             updateClientData(formData)
+            ClientService.calculateAllStats()
         } else {
             showToast(validationResult.exceptionOrNull()?.message ?: "Erreur de validation")
         }
     }
 
     private fun validateFormStepByStep(): Result<FormData> = runCatching {
-        // 1. Validation des noms
+
         val name = validateName(inputName.text.toString().trim())
         val surname = validateName(inputSurname.text.toString().trim(), isSurname = true)
 
-        // 2. Validation téléphone (optionnel)
+
+
+
+
         val phone = inputPhone.text.toString().trim()
         if (phone.isNotEmpty() && !isValidTogoPhone(phone)) {
+            inputPhone.error = "numero invalide"
             throw ValidationException("Numéro de téléphone invalide")
+
         }
 
-        // 3. Validation des dates
+
         val dateCommande = validateDate(inputDateCommande.text.toString().trim(), "commande")
         val dateLivraison = validateDate(inputDateLivraison.text.toString().trim(), "livraison")
 
-        // 4. Validation de l'ordre des dates
+
         validateDateOrder(dateCommande, dateLivraison)
 
-        // 5. Validation type de vêtement
+
         val clothType = selectedClothType ?: throw ValidationException("Sélectionnez un type de vêtement")
 
-        // 6. Validation montants
+
         val montantTotal = validateMontant(inputMontantTotal.text.toString().trim())
         val montantPaye = validateMontant(inputMontantPaye.text.toString().trim(), isPaye = true)
 
         if (montantPaye > montantTotal) {
+            inputMontantPaye.error = "le montant ne doit pas depassé le prix de la commande"
             throw ValidationException("Le montant payé ne peut pas dépasser le montant total")
         }
 
-        // 7. Validation mesures
+
         val measures = getMeasures()
 
-        // Retourner toutes les données validées
+
         FormData(
             name = name,
             surname = surname,
@@ -330,7 +341,7 @@ class RegisterClientFragment : Fragment() {
         )
     }
 
-    // Classes d'aide
+
     private data class FormData(
         val name: String,
         val surname: String,
@@ -345,10 +356,18 @@ class RegisterClientFragment : Fragment() {
 
     private class ValidationException(message: String) : Exception(message)
 
-    // Les fonctions de validation restent les mêmes...
+
     private fun validateName(name: String, isSurname: Boolean = false): String {
+        if(name.isEmpty()&& !isSurname) inputName.error = "Nom est obligatoire"
+        if(name.isEmpty() && isSurname)  inputSurname.error = "Prénom est obligatoire"
+
+        if(  name.length < MIN_NAME_LENGTH && !isSurname) inputName.error = "Nom trop court"
+        if(  name.length < MIN_NAME_LENGTH && isSurname)  inputSurname.error = "Prénom trop court"
+
         return when {
+
             name.isEmpty() -> {
+
                 throw ValidationException(
                     if (isSurname) "Le prénom est obligatoire" else "Le nom est obligatoire"
                 )
@@ -390,6 +409,15 @@ class RegisterClientFragment : Fragment() {
 
     private fun validateMontant(montantString: String, isPaye: Boolean = false): Int {
         if (montantString.isEmpty()) {
+            inputMontantPaye.error="le montant payé est obligatoire"
+
+            if(isPaye){
+                inputMontantPaye.error="le montant payé est obligatoire"
+            }else{
+                inputMontantTotal.error = "Montant total obligatoire"
+            }
+
+
             throw ValidationException(
                 if (isPaye) "Montant payé obligatoire" else "Montant total obligatoire"
             )
@@ -398,6 +426,7 @@ class RegisterClientFragment : Fragment() {
         return try {
             val montant = montantString.toInt()
             if (montant < MIN_MONTANT) {
+
                 throw ValidationException("Le montant doit être supérieur à $MIN_MONTANT")
             }
             montant
@@ -462,7 +491,7 @@ class RegisterClientFragment : Fragment() {
                 }
             }
         } catch (e: Exception) {
-            // Ignorer les erreurs
+
         }
     }
 
@@ -580,7 +609,7 @@ class RegisterClientFragment : Fragment() {
     }
 
     private fun navigateBackToList() {
-        // Retourner à la liste des clients
+
         parentFragmentManager.popBackStack()
     }
 

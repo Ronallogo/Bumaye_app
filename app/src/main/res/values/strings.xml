@@ -13,4 +13,5 @@
     <string name="choice_cloth">Choisir le vetement</string>
     <string name="liste_des_clients">Liste des clients</string>
     <string name="mot_clé">Mot clé</string>
+    <string name="en_attente">En Attente</string>
 </resources>

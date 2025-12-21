@@ -7,7 +7,7 @@
     android:background="@color/color_background"
     tools:context=".MainActivity">
 
-    <!-- Header -->
+
     <RelativeLayout
         android:id="@+id/header"
         android:layout_width="match_parent"
@@ -37,7 +37,7 @@
         android:paddingHorizontal="16dp"
         android:paddingVertical="12dp">
 
-        <!-- Champ de recherche -->
+
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/layout_keyword"
             android:layout_width="match_parent"
@@ -68,7 +68,7 @@
                 android:maxLines="1" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Bouton recherche -->
+
         <ImageButton
             android:id="@+id/btn_search"
             android:layout_width="48dp"
@@ -80,14 +80,13 @@
             android:src="@drawable/search_24dp_fbe6a3_fill1_wght200_grad0_opsz24"
              />
 
-        <!-- Bouton refresh -->
 
 
     </RelativeLayout>
 
 
 
-    <!-- La ListView SANS ScrollView autour -->
+
     <ListView
         android:id="@+id/list_client"
         android:layout_width="match_parent"

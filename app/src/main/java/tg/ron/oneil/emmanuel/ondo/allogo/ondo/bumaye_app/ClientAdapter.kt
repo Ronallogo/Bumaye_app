@@ -23,14 +23,14 @@ class ClientAdapter(context: Context, clients: List<DataClient>) :
     private var clientsList = clients.toMutableList()
     private val numberFormat = NumberFormat.getNumberInstance(Locale.FRANCE)
 
-    // Méthode pour mettre à jour la liste
+
     fun updateList(newList: List<DataClient>) {
         clientsList.clear()
         clientsList.addAll(newList)
         notifyDataSetChanged()
     }
 
-    // Méthode pour supprimer un client
+
     fun removeClient(position: Int) {
         if (position in clientsList.indices) {
             clientsList.removeAt(position)
@@ -38,7 +38,6 @@ class ClientAdapter(context: Context, clients: List<DataClient>) :
         }
     }
 
-    // Méthode pour mettre à jour un client
     fun updateClient(position: Int, updatedClient: DataClient) {
         if (position in clientsList.indices) {
             clientsList[position] = updatedClient
@@ -56,7 +55,7 @@ class ClientAdapter(context: Context, clients: List<DataClient>) :
 
         val client = getItem(position)!!
 
-        // Récupérer les vues
+
         val nomComplet = view.findViewById<TextView>(R.id.nom)
         val mesure = view.findViewById<TextView>(R.id.mesure)
         val vetement = view.findViewById<TextView>(R.id.vetement)
@@ -66,24 +65,24 @@ class ClientAdapter(context: Context, clients: List<DataClient>) :
         val dateLivraison = view.findViewById<TextView>(R.id.date_livraison)
         val dateCommande = view.findViewById<TextView>(R.id.date_commande)
 
-        // Récupérer les boutons
+
         val btnEdit = view.findViewById<ImageButton>(R.id.edit_btn)
         val btnDelete = view.findViewById<ImageButton>(R.id.delete_btn)
 
-        // Remplir les données
+
         nomComplet.text = "${client.nom} ${client.prenom}"
         mesure.text = setMeasure(client)
         vetement.text = client.vetement
 
-        // Formater les montants avec séparateurs de milliers
+
         montantTotal.text = "${numberFormat.format(client.montantTotal)} FCFA"
         montantPaye.text = "${numberFormat.format(client.montantPaye)} FCFA"
         montantRestant.text = "${numberFormat.format(client.montantReste)} FCFA"
 
-        dateLivraison.text = "Livraison: ${client.dateLivraison}"
-        dateCommande.text = "Commande: ${client.dataCommande}"
+        dateLivraison.text = client.dateLivraison
+        dateCommande.text = client.dataCommande
 
-        // Gestion des clics
+
         btnEdit.setOnClickListener {
             actionListener?.onEditClick(client, position)
         }
@@ -92,7 +91,7 @@ class ClientAdapter(context: Context, clients: List<DataClient>) :
             actionListener?.onDeleteClick(client, position)
         }
 
-        // Clic sur tout l'item
+
         view.setOnClickListener {
             actionListener?.onClientClick(client, position)
         }

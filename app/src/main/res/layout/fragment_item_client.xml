@@ -63,17 +63,18 @@
 
                         <ImageButton
                             android:id="@+id/delete_btn"
-                            android:src="@drawable/person_edit_24dp_f9db78_fill0_wght400_grad0_opsz24_1_"
-                            android:background="@color/color_item_card"
                             android:layout_width="20dp"
+                            android:layout_height="20dp"
                             android:layout_marginRight="7dp"
-                            android:layout_height="20dp"/>
+                            android:background="@color/color_item_card"
+                            android:src="@drawable/delete_24dp_992b15_fill1_wght200_grad0_opsz24" />
+
                         <ImageButton
                             android:id="@+id/edit_btn"
-                            android:src="@drawable/delete_24dp_992b15_fill1_wght200_grad0_opsz24"
-                            android:background="@color/color_item_card"
                             android:layout_width="20dp"
-                            android:layout_height="20dp"/>
+                            android:layout_height="20dp"
+                            android:background="@color/color_item_card"
+                            android:src="@drawable/person_edit_24dp_f9db78_fill0_wght400_grad0_opsz24_1_" />
 
 
 
@@ -246,19 +247,19 @@
 
                             <TextView
                                 android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
                                 android:text="Montant Total : "
-                                android:textSize="20dp"
                                 android:textColor="@color/color_button"
-                                android:layout_height="wrap_content"/>
+                                android:textSize="15dp" />
 
 
                             <TextView
                                 android:id="@+id/montant_total"
-                                android:textSize="20dp"
                                 android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
                                 android:text="........................... "
                                 android:textColor="@color/white"
-                                android:layout_height="wrap_content"/>
+                                android:textSize="17dp" />
 
                         </LinearLayout>
 

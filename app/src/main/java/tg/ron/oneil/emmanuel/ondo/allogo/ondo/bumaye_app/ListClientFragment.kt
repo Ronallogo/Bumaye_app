@@ -28,13 +28,13 @@ class ListClientFragment : Fragment(), ClientAdapter.OnClientActionListener {
         btnSearch = view.findViewById(R.id.btn_search)
         inputSearch = view.findViewById(R.id.input_keyword)
 
-        // Initialiser l'adapter
+
         val listClient = ClientService.getClients()
         clientAdapter = ClientAdapter(requireContext(), listClient)
         clientAdapter.actionListener = this
         listViewClients.adapter = clientAdapter
 
-        // Gestion de la recherche
+
         btnSearch.setOnClickListener {
             performSearch()
         }
@@ -61,7 +61,7 @@ class ListClientFragment : Fragment(), ClientAdapter.OnClientActionListener {
         }
     }
 
-    // Implémentation de l'interface
+
     override fun onClientClick(client: DataClient, position: Int) {
         showClientDetails(client)
     }
@@ -76,23 +76,23 @@ class ListClientFragment : Fragment(), ClientAdapter.OnClientActionListener {
 
     private fun showClientDetails(client: DataClient) {
         val details = """
-            📋 Détails du client:
+            Détails du client:
             
-            👤 Nom complet: ${client.nom} ${client.prenom}
-            📱 Téléphone: ${client.phone}
-            👕 Vêtement: ${client.vetement}
+                    Nom complet: ${client.nom} ${client.prenom}
+                    Téléphone: ${client.phone}
+                    Vêtement: ${client.vetement}
             
-            💰 Montants:
-            • Total: ${client.montantTotal} FCFA
-            • Payé: ${client.montantPaye} FCFA
-            • Reste: ${client.montantReste} FCFA
+            Montants:
+                    Total: ${client.montantTotal} FCFA
+                    Payé: ${client.montantPaye} FCFA
+                    Reste: ${client.montantReste} FCFA
             
-            📅 Dates:
-            • Commande: ${client.dataCommande}
-            • Livraison: ${client.dateLivraison}
-            
-            📏 Mesures:
-            ${getFormattedMeasures(client)}
+            Dates:
+                    Commande: ${client.dataCommande}
+                    Livraison: ${client.dateLivraison}
+                    
+            Mesures:
+                    ${getFormattedMeasures(client)}
         """.trimIndent()
 
         AlertDialog.Builder(requireContext())
@@ -105,29 +105,29 @@ class ListClientFragment : Fragment(), ClientAdapter.OnClientActionListener {
     private fun getFormattedMeasures(client: DataClient): String {
         return when (client.vetement.toLowerCase()) {
             "chemise" -> {
-                "• Épaule: ${client.epaule}cm\n" +
-                        "• Poitrine: ${client.poitrine}cm\n" +
-                        "• Manche: ${client.manche}cm\n" +
-                        "• Longueur: ${client.longueur}cm"
+                        "Épaule: ${client.epaule}cm\n" +
+                        "Poitrine: ${client.poitrine}cm\n" +
+                        "Manche: ${client.manche}cm\n" +
+                        "Longueur: ${client.longueur}cm"
             }
             "jupe" -> {
-                "• Longueur: ${client.longueur}cm\n" +
-                        "• Hanche: ${client.hanche}cm\n" +
-                        "• Ceinture: ${client.ceinture}cm\n" +
-                        "• Bas: ${client.bas}cm"
+                        "Longueur: ${client.longueur}cm\n" +
+                        "Hanche: ${client.hanche}cm\n" +
+                        "Ceinture: ${client.ceinture}cm\n" +
+                        "Bas: ${client.bas}cm"
             }
             "pantalon" -> {
-                "• Longueur: ${client.longueur}cm\n" +
-                        "• Ceinture: ${client.ceinture}cm\n" +
-                        "• Cuisse: ${client.cuisse}cm\n" +
-                        "• Bas: ${client.bas}cm"
+                        "Longueur: ${client.longueur}cm\n" +
+                        "Ceinture: ${client.ceinture}cm\n" +
+                        "Cuisse: ${client.cuisse}cm\n" +
+                        "Bas: ${client.bas}cm"
             }
             else -> "Aucune mesure spécifiée"
         }
     }
 
     private fun navigateToEditFragment(client: DataClient, position: Int) {
-        // Créer un bundle avec toutes les données du client
+
         val bundle = Bundle().apply {
             putString("uuid", client.uuid)
             putString("nom", client.nom)
@@ -152,7 +152,7 @@ class ListClientFragment : Fragment(), ClientAdapter.OnClientActionListener {
             putInt("position", position)
         }
 
-        // Naviguer vers le fragment d'enregistrement (qui servira aussi pour l'édition)
+
         val editFragment = RegisterClientFragment()
         editFragment.arguments = bundle
 
@@ -170,18 +170,18 @@ class ListClientFragment : Fragment(), ClientAdapter.OnClientActionListener {
                 val isDeleted = ClientService.deleteClient(client.uuid)
 
                 if (isDeleted) {
-                    // Supprimer de l'adapter
+
                     clientAdapter.removeClient(position)
 
                     Toast.makeText(
                         requireContext(),
-                        "✅ Client supprimé avec succès",
+                        "Client supprimé avec succès",
                         Toast.LENGTH_SHORT
                     ).show()
                 } else {
                     Toast.makeText(
                         requireContext(),
-                        "❌ Erreur lors de la suppression",
+                        "Erreur lors de la suppression",
                         Toast.LENGTH_SHORT
                     ).show()
                 }
@@ -191,7 +191,7 @@ class ListClientFragment : Fragment(), ClientAdapter.OnClientActionListener {
             .show()
     }
 
-    // Rafraîchir la liste quand on revient sur le fragment
+
     override fun onResume() {
         super.onResume()
         clientAdapter.updateList(ClientService.getClients())
